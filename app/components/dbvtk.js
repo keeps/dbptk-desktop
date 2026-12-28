@@ -13,17 +13,26 @@ const CONSTANTS = require('../helpers/constants.js');
 const ipc = require('electron').ipcMain
 const dialog = require('electron').dialog
 
+// Electron 43+ always opens dialogs in Downloads, so remember the last used folder
+let lastDialogDir
+
 ipc.on('show-open-dialog', function (event, options) {
-    dialog.showOpenDialog(options).then(result => {
+    dialog.showOpenDialog({ defaultPath: lastDialogDir, ...options }).then(result => {
         event.returnValue = result.filePaths
+        if (result.filePaths[0]) {
+            lastDialogDir = path.dirname(result.filePaths[0])
+        }
        }).catch(err => {
         log.error(err)
        })
 })
 
 ipc.on('show-save-dialog', function (event, options) {
-    dialog.showSaveDialog(options).then(result => {
+    dialog.showSaveDialog({ defaultPath: lastDialogDir, ...options }).then(result => {
         event.returnValue = result.filePath
+        if (result.filePath) {
+            lastDialogDir = path.dirname(result.filePath)
+        }
        }).catch(err => {
         log.error(err)
        })

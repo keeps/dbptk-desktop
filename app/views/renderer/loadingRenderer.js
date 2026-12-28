@@ -1,4 +1,4 @@
-const { ipcRenderer, clipboard } = require('electron');
+const { ipcRenderer } = require('electron');
 
 const logsPanel = document.getElementById("logsPanel")
 const showLogsBtn = document.getElementById("showLogs")
@@ -27,7 +27,9 @@ hideLogsBtn.addEventListener("click", function(event) {
 
 copyLogsBtn.addEventListener("click", function(event) {
     let jvmLog = document.getElementById("jvmLog")
-    clipboard.writeText(jvmLog.value)
+    navigator.clipboard.writeText(jvmLog.value).catch(err => {
+        console.error('Failed to copy logs', err)
+    })
 })
 
 ipcRenderer.on("UPDATED_LOG_LIST", (event, data) => {
