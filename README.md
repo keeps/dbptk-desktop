@@ -14,6 +14,7 @@ You can download the latest release for your operating system [here](https://git
 [![dbptk-desktop](https://snapcraft.io/dbptk-desktop/badge.svg)](https://snapcraft.io/dbptk-desktop)
 
 #### For Mac
+- Requires macOS 13 (Ventura) or later
 - Download [dmg](https://github.com/keeps/dbptk-desktop/releases/latest) file
 - Double-click on the downloaded file to expand the contents.
 - Drag dbptk-desktop to the Applications folder
@@ -25,7 +26,7 @@ You can download the latest release for your operating system [here](https://git
 **This app will automatically update when a new release is available.**
 
 ## Building
-You'll need [Node.js](https://nodejs.org) installed on your computer in order to build this app.
+You'll need [Node.js](https://nodejs.org) 22.12 or later installed on your computer in order to build this app.
 
 ```bash
 $ git clone https://github.com/keeps/dbptk-desktop
